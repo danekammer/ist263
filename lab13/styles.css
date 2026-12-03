@@ -11,6 +11,21 @@ h1, h2, h3, h4, h5, h6 {
   color: #0B2545;
 }
 
+/* Skip to content link: hidden until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  padding: 0.5rem 1rem;
+  background-color: #000000;
+  color: #FFFFFF;
+  z-index: 100;
+}
+
 nav {
   background-color: #0B2545;
   color: #FFFFFF;
@@ -22,8 +37,13 @@ nav a {
   color: #FFFFFF;
 }
 
-nav a:hover {
-  background-color: #13A89E;
+nav a:hover,
+nav a:focus {
+  background-color: #0F766E;
+}
+
+address {
+  font-style: normal;
 }
 
 .evenrow {
@@ -71,6 +91,18 @@ main {
   border-radius: 10px;
 }
 
+fieldset {
+  border: 1px solid #AAB4C3;
+  border-radius: 10px;
+  margin: 0;
+  padding: 15px;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 8px;
+}
+
 .form-field {
   margin-bottom: 15px;
 }
@@ -101,8 +133,9 @@ input[type="submit"] {
   cursor: pointer;
 }
 
-input[type="submit"]:hover {
-  background-color: #13A89E;
+input[type="submit"]:hover,
+input[type="submit"]:focus {
+  background-color: #0F766E;
 }
 
 .skillsheading {

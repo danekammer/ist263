@@ -1,0 +1,146 @@
+/* ==========================================================
+   enhancements.css  (IST 263 Milestone 7)
+   Layered on top of styles.css. Contains:
+   1. Heading font (moved out of the old inline <style>)
+   2. Accessibility: skip link, focus rings, sr-only text
+   3. "Learn Something New": transitions, scroll-reveal,
+      hover effects, and current-section highlighting
+   ========================================================== */
+
+/* ---------- 1. Heading font ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+/* ---------- 2. Accessibility ---------- */
+
+/* Text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip to content link: hidden until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: #f4b63f;
+  color: #1e3b33;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Visible two-tone focus ring (readable on light AND dark backgrounds) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.nav-toggle:focus-visible + .nav-button {
+  outline: 3px solid #f4b63f;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #1e3b33;
+}
+
+/* The skip link target should not show a ring when focused by the script */
+main:focus {
+  outline: none;
+}
+
+/* Anchor links land with a little breathing room */
+[id] {
+  scroll-margin-top: 1.25rem;
+}
+
+/* ---------- 3. Learn Something New ---------- */
+
+/* 3a. Hover transitions on cards and boxes */
+.info-card,
+.stat,
+.side-box,
+.moment-card,
+.lesson-box,
+.card,
+.explore-link,
+.btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.info-card:hover,
+.stat:hover,
+.side-box:hover,
+.moment-card:hover,
+.lesson-box:hover,
+.card:hover,
+.explore-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* 3b. Scroll-reveal: only active when JavaScript adds the .js class,
+       so people without JavaScript always see everything. */
+.js .reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.6s ease var(--delay, 0s),
+    translate 0.6s ease var(--delay, 0s),
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* 3c. Sidebar "On this page" highlights the section you are reading.
+       Uses a bar + bold instead of a color change so contrast stays safe. */
+.side-box a[href^="#"] {
+  display: inline-block;
+  padding-left: 0.5rem;
+  border-left: 4px solid transparent;
+  transition: border-color 0.25s ease, padding-left 0.25s ease;
+}
+.side-box a[href^="#"][aria-current="location"] {
+  border-left-color: #f4b63f;
+  padding-left: 0.75rem;
+  font-weight: 700;
+}
+
+/* Respect "reduce motion" settings: no movement at all */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .info-card:hover,
+  .stat:hover,
+  .side-box:hover,
+  .moment-card:hover,
+  .lesson-box:hover,
+  .card:hover,
+  .explore-link:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
